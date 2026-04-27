@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amrita 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  overflow: hidden;
+  color: white;
+  background: black;
+}
+
+/* 🎬 INTRO */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  animation: fadeOut 3s ease forwards;
+  animation-delay: 2.5s;
+}
+
+#intro h1 {
+  font-size: 22px;
+  letter-spacing: 3px;
+  opacity: 0.9;
+  animation: zoom 2s ease;
+}
+
+@keyframes zoom {
+  from {transform: scale(0.8); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+@keyframes fadeOut {
+  to {opacity: 0; visibility: hidden;}
+}
+
+/* 🎥 VIDEO BACKGROUND */
+video {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter: brightness(0.35);
+}
+
+/* ✨ PARTICLES */
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+
+/* 💎 CARD */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 90%;
+  max-width: 460px;
+  padding: 25px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 18px;
+  backdrop-filter: blur(15px);
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.8);
+}
+
+/* INPUT */
+input {
+  padding: 10px;
+  width: 80%;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: black;
+  cursor: pointer;
+}
+
+/* HIDDEN CONTENT */
+.hidden {
+  display: none;
+  margin-top: 20px;
+  animation: fade 1.5s ease;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* TEXT */
+.title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.msg {
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.glow {
+  font-size: 18px;
+  margin-top: 15px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 5px white;}
+  to {text-shadow: 0 0 25px white;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🎬 INTRO -->
+<div id="intro">
+  <h1>A Memory for Amrita 💖</h1>
+</div>
+
+<!-- 🎥 BACKGROUND VIDEO -->
+<video autoplay muted loop>
+  <source src="https://cdn.coverr.co/videos/coverr-stars-in-the-night-sky-3773/1080p.mp4">
+</video>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<!-- ✨ PARTICLES -->
+<script>
+for(let i=0;i<30;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(Math.random()*5+3)+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+<!-- 💎 MAIN -->
+<div class="card">
+
+  <div class="title">🔐 Enter Password</div>
+
+  <input id="pass" placeholder="password..." />
+  <button onclick="check()">Unlock</button>
+
+  <div id="content" class="hidden">
+
+    <h3>For 💖 Amrita</h3>
+
+    <div class="msg">
+      Happy Birthday 🎂<br><br>
+
+      I don’t want to say too much…<br><br>
+
+      Just one thing you should always know:<br><br>
+
+      No matter where life goes,<br>
+      I’ll always be there for you. 💖<br><br>
+
+      Quietly. Consistently. Honestly.
+    </div>
+
+    <div class="glow">You matter. Always. ✨</div>
+
+    <button onclick="document.getElementById('music').play()">
+      Play Music 🎵
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+function check(){
+  let p=document.getElementById("pass").value.toLowerCase();
+  if(p==="amrita&priyanshu"){
+    document.getElementById("content").style.display="block";
+  } else {
+    alert("Wrong password 😌 hint: both names together");
+  }
+}
+</script>
+
+</body>
+</html>
